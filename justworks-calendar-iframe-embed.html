@@ -1,0 +1,431 @@
+<iframe
+  srcdoc="<!--
+  Strategico Consultants — Embeddable Team Calendar
+  Paste this entire file's contents into a &quot;Custom HTML&quot; / &quot;Embed Code&quot;
+  block on your website (Squarespace, WordPress, Wix, Webflow, etc.).
+  Fully self-contained — only external dependency is the Barlow font
+  from Google Fonts (Strategico's brand typeface).
+-->
+<div id=&quot;jw-cal-root&quot;>
+  <style>
+    #jw-cal-root {
+      --navy: #0F2A4B;
+      --blue: #0B4E8D;
+      --steel: #8AA4BF;
+      --teal: #5ED3B0;
+      --bg-tint: #EEF4FB;
+      --border: #DCE5EF;
+      --ink: #1A2B3C;
+      --muted: #7A889B;
+
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      font-family: 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+    }
+    #jw-cal-root * { box-sizing: border-box; }
+
+    #jw-cal-root .jw-cal-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(15,42,75,0.08);
+    }
+
+    /* ---- Header ---- */
+    #jw-cal-root .jw-cal-header {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      column-gap: 14px;
+      padding: 16px 20px;
+      background: var(--navy);
+      color: #fff;
+      overflow: hidden;
+    }
+    #jw-cal-root .jw-hex-deco {
+      position: absolute;
+      top: -34px;
+      right: -30px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #jw-cal-root .jw-cal-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+    }
+    #jw-cal-root .jw-cal-nav-arrows {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+      justify-self: end;
+    }
+    #jw-cal-root .jw-cal-nav-arrows button {
+      background: rgba(255,255,255,0.14);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+      font-family: inherit;
+      transition: background 0.15s ease;
+    }
+    #jw-cal-root .jw-cal-nav-arrows button:hover { background: rgba(255,255,255,0.26); }
+    #jw-cal-root .jw-cal-today-btn {
+      background: var(--teal);
+      border: none;
+      color: var(--navy);
+      padding: 0 12px;
+      height: 30px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      white-space: nowrap;
+      position: relative;
+      z-index: 1;
+      justify-self: center;
+      transition: filter 0.15s ease;
+    }
+    #jw-cal-root .jw-cal-today-btn:hover { filter: brightness(1.06); }
+    @media (max-width: 380px) {
+      #jw-cal-root .jw-cal-header {
+        grid-template-columns: 1fr;
+        justify-items: start;
+        row-gap: 10px;
+      }
+      #jw-cal-root .jw-cal-today-btn,
+      #jw-cal-root .jw-cal-nav-arrows { justify-self: start; }
+    }
+
+    /* ---- Grid ---- */
+    #jw-cal-root .jw-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+    }
+    #jw-cal-root .jw-cal-dow-grid { padding: 12px 8px 0; }
+    #jw-cal-root .jw-cal-dow {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    #jw-cal-root .jw-day-grid { padding: 0 8px 8px; gap: 2px; }
+    #jw-cal-root .jw-cal-day {
+      min-height: 70px;
+      border-radius: 8px;
+      padding: 4px;
+      position: relative;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    #jw-cal-root .jw-cal-day:hover { background: var(--bg-tint); }
+    #jw-cal-root .jw-cal-day.jw-out { opacity: 0.32; }
+    #jw-cal-root .jw-cal-day.jw-selected { background: var(--bg-tint); border-color: var(--steel); }
+    #jw-cal-root .jw-cal-day.jw-today .jw-cal-daynum {
+      background: var(--teal);
+      color: var(--navy);
+      border-radius: 50%;
+    }
+    #jw-cal-root .jw-cal-daynum {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    #jw-cal-root .jw-cal-dots { margin-top: 3px; display: flex; flex-direction: column; gap: 2px; }
+    #jw-cal-root .jw-cal-pill {
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #jw-cal-root .jw-birthday    { background: #FDE7EE; color: #AC4365; }
+    #jw-cal-root .jw-anniversary { background: #F3E7F6; color: #7A3F86; }
+    #jw-cal-root .jw-first_day   { background: #E7F3E8; color: #3C8644; }
+    #jw-cal-root .jw-holiday     { background: #E5EFFA; color: #0B4E8D; }
+
+    /* ---- Legend ---- */
+    #jw-cal-root .jw-cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 12px 20px;
+      font-size: 12px;
+      color: var(--ink);
+      border-top: 1px solid var(--border);
+      background: var(--bg-tint);
+    }
+    #jw-cal-root .jw-cal-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    #jw-cal-root .jw-cal-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    #jw-cal-root .jw-dot-birthday    { background: #AC4365; }
+    #jw-cal-root .jw-dot-anniversary { background: #A84DAC; }
+    #jw-cal-root .jw-dot-first_day   { background: #3C8644; }
+    #jw-cal-root .jw-dot-holiday     { background: #0B4E8D; }
+
+    /* ---- Detail panel ---- */
+    #jw-cal-root .jw-cal-panel { padding: 14px 20px 18px; }
+    #jw-cal-root .jw-cal-panel h3 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    #jw-cal-root .jw-cal-panel ul { list-style: none; margin: 0; padding: 0; }
+    #jw-cal-root .jw-cal-panel li {
+      font-size: 13.5px;
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+    #jw-cal-root .jw-cal-panel li:last-child { border-bottom: none; }
+    #jw-cal-root .jw-cal-empty { font-size: 12.5px; color: var(--muted); padding: 4px 0; }
+  </style>
+
+  <div class=&quot;jw-cal-card&quot;>
+    <div class=&quot;jw-cal-header&quot;>
+      <svg class=&quot;jw-hex-deco&quot; width=&quot;130&quot; height=&quot;90&quot; viewBox=&quot;0 0 130 90&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;>
+        <polygon points=&quot;95,6 113,17 113,39 95,50 77,39 77,17&quot; fill=&quot;none&quot; stroke=&quot;#5ED3B0&quot; stroke-width=&quot;1.5&quot;/>
+        <polygon points=&quot;118,30 133,39 133,57 118,66 103,57 103,39&quot; fill=&quot;none&quot; stroke=&quot;#8AA4BF&quot; stroke-width=&quot;1.5&quot;/>
+        <polygon points=&quot;90,48 105,57 105,75 90,84 75,75 75,57&quot; fill=&quot;none&quot; stroke=&quot;#8AA4BF&quot; stroke-width=&quot;1.2&quot;/>
+      </svg>
+      <h2 id=&quot;jw-cal-title&quot;></h2>
+      <button id=&quot;jw-cal-today&quot; class=&quot;jw-cal-today-btn&quot; title=&quot;Jump to today&quot;>Today</button>
+      <div class=&quot;jw-cal-nav-arrows&quot;>
+        <button id=&quot;jw-cal-prev&quot; aria-label=&quot;Previous month&quot;>&amp;#8249;</button>
+        <button id=&quot;jw-cal-next&quot; aria-label=&quot;Next month&quot;>&amp;#8250;</button>
+      </div>
+    </div>
+    <div class=&quot;jw-cal-grid jw-cal-dow-grid&quot; id=&quot;jw-cal-dow-row&quot;></div>
+    <div class=&quot;jw-cal-grid jw-day-grid&quot; id=&quot;jw-cal-grid&quot;></div>
+    <div class=&quot;jw-cal-legend&quot;>
+      <span><i class=&quot;jw-cal-dot jw-dot-birthday&quot;></i>Birthday</span>
+      <span><i class=&quot;jw-cal-dot jw-dot-anniversary&quot;></i>Anniversary</span>
+      <span><i class=&quot;jw-cal-dot jw-dot-first_day&quot;></i>First day</span>
+      <span><i class=&quot;jw-cal-dot jw-dot-holiday&quot;></i>Holiday</span>
+    </div>
+    <div class=&quot;jw-cal-panel&quot;>
+      <h3 id=&quot;jw-cal-panel-title&quot;>Selected day</h3>
+      <ul id=&quot;jw-cal-panel-list&quot;></ul>
+    </div>
+  </div>
+</div>
+
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
+<link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&amp;display=swap&quot;>
+
+<script>
+(function () {
+  // ---- Event data (parsed from calendar.ics) ----
+  // category: birthday | anniversary | first_day | holiday
+  var JW_EVENTS = [
+    { date: &quot;2026-01-27&quot;, title: &quot;Daniel Elacqua's Birthday&quot;, category: &quot;birthday&quot; },
+    { date: &quot;2026-02-17&quot;, title: &quot;Your Birthday&quot;, category: &quot;birthday&quot; },
+    { date: &quot;2026-04-17&quot;, title: &quot;Alexis Gradishar's Birthday&quot;, category: &quot;birthday&quot; },
+    { date: &quot;2026-07-02&quot;, title: &quot;Natalie Bandyk's Birthday&quot;, category: &quot;birthday&quot; },
+    { date: &quot;2026-06-03&quot;, title: &quot;Becky Breeden's Birthday&quot;, category: &quot;birthday&quot; },
+    { date: &quot;2026-12-04&quot;, title: &quot;Emily Shoemaker's Birthday&quot;, category: &quot;birthday&quot; },
+    { date: &quot;2026-03-01&quot;, title: &quot;Daniel Elacqua's 4-year anniversary&quot;, category: &quot;anniversary&quot; },
+    { date: &quot;2026-12-20&quot;, title: &quot;Your 4-year anniversary&quot;, category: &quot;anniversary&quot; },
+    { date: &quot;2027-01-02&quot;, title: &quot;Nuri Pazol's 4-year anniversary&quot;, category: &quot;anniversary&quot; },
+    { date: &quot;2026-04-28&quot;, title: &quot;Alexis Gradishar's 1-year anniversary&quot;, category: &quot;anniversary&quot; },
+    { date: &quot;2026-09-02&quot;, title: &quot;Natalie Bandyk's 1-year anniversary&quot;, category: &quot;anniversary&quot; },
+    { date: &quot;2026-04-01&quot;, title: &quot;Becky Breeden's first day&quot;, category: &quot;first_day&quot; },
+    { date: &quot;2026-06-08&quot;, title: &quot;Emily Shoemaker's first day&quot;, category: &quot;first_day&quot; },
+    { date: &quot;2026-05-25&quot;, title: &quot;Memorial Day&quot;, category: &quot;holiday&quot; },
+    { date: &quot;2026-07-03&quot;, title: &quot;U.S. Independence Day&quot;, category: &quot;holiday&quot; },
+    { date: &quot;2026-09-07&quot;, title: &quot;Labor Day&quot;, category: &quot;holiday&quot; },
+    { date: &quot;2026-11-26&quot;, title: &quot;Thanksgiving Day&quot;, category: &quot;holiday&quot; },
+    { date: &quot;2026-11-27&quot;, title: &quot;Day after Thanksgiving&quot;, category: &quot;holiday&quot; },
+    { date: &quot;2026-12-24&quot;, title: &quot;Christmas Eve&quot;, category: &quot;holiday&quot; },
+    { date: &quot;2026-12-25&quot;, title: &quot;Christmas Day&quot;, category: &quot;holiday&quot; },
+    { date: &quot;2027-01-01&quot;, title: &quot;New Year's Day&quot;, category: &quot;holiday&quot; },
+    { date: &quot;2027-01-18&quot;, title: &quot;Martin Luther King Jr. Day&quot;, category: &quot;holiday&quot; }
+  ];
+
+  var eventsByDate = {};
+  JW_EVENTS.forEach(function (e) {
+    (eventsByDate[e.date] = eventsByDate[e.date] || []).push(e);
+  });
+
+  var MONTH_NAMES = [&quot;January&quot;,&quot;February&quot;,&quot;March&quot;,&quot;April&quot;,&quot;May&quot;,&quot;June&quot;,&quot;July&quot;,&quot;August&quot;,&quot;September&quot;,&quot;October&quot;,&quot;November&quot;,&quot;December&quot;];
+  var DOW_NAMES = [&quot;Sun&quot;,&quot;Mon&quot;,&quot;Tue&quot;,&quot;Wed&quot;,&quot;Thu&quot;,&quot;Fri&quot;,&quot;Sat&quot;];
+
+  var today = new Date();
+  var view = { year: today.getFullYear(), month: today.getMonth() };
+  var selectedDate = null;
+  var selectedCell = null;
+
+  var titleEl = document.getElementById(&quot;jw-cal-title&quot;);
+  var dowRow = document.getElementById(&quot;jw-cal-dow-row&quot;);
+  var gridEl = document.getElementById(&quot;jw-cal-grid&quot;);
+  var panelTitle = document.getElementById(&quot;jw-cal-panel-title&quot;);
+  var panelList = document.getElementById(&quot;jw-cal-panel-list&quot;);
+
+  DOW_NAMES.forEach(function (d) {
+    var el = document.createElement(&quot;div&quot;);
+    el.className = &quot;jw-cal-dow&quot;;
+    el.textContent = d;
+    dowRow.appendChild(el);
+  });
+
+  function pad(n) { return n < 10 ? &quot;0&quot; + n : &quot;&quot; + n; }
+  function isoDate(y, m, d) { return y + &quot;-&quot; + pad(m + 1) + &quot;-&quot; + pad(d); }
+  function isSameDay(a, b) { return a.getFullYear() === b.getFullYear() &amp;&amp; a.getMonth() === b.getMonth() &amp;&amp; a.getDate() === b.getDate(); }
+
+  function renderPanel(dateStr, list) {
+    var d = new Date(dateStr + &quot;T00:00:00&quot;);
+    panelTitle.textContent = MONTH_NAMES[d.getMonth()] + &quot; &quot; + d.getDate() + &quot;, &quot; + d.getFullYear();
+    panelList.innerHTML = &quot;&quot;;
+    if (!list || !list.length) {
+      var li = document.createElement(&quot;li&quot;);
+      li.className = &quot;jw-cal-empty&quot;;
+      li.style.border = &quot;none&quot;;
+      li.textContent = &quot;No events on this day.&quot;;
+      panelList.appendChild(li);
+      return;
+    }
+    list.forEach(function (e) {
+      var li = document.createElement(&quot;li&quot;);
+      var dot = document.createElement(&quot;i&quot;);
+      dot.className = &quot;jw-cal-dot jw-dot-&quot; + e.category;
+      li.appendChild(dot);
+      var span = document.createElement(&quot;span&quot;);
+      span.textContent = e.title;
+      li.appendChild(span);
+      panelList.appendChild(li);
+    });
+  }
+
+  function render() {
+    titleEl.textContent = MONTH_NAMES[view.month] + &quot; &quot; + view.year;
+    gridEl.innerHTML = &quot;&quot;;
+    selectedCell = null;
+
+    var firstOfMonth = new Date(view.year, view.month, 1);
+    var startOffset = firstOfMonth.getDay(); // 0=Sun
+    var gridStart = new Date(view.year, view.month, 1 - startOffset);
+
+    for (var i = 0; i < 42; i++) {
+      var cellDate = new Date(gridStart);
+      cellDate.setDate(gridStart.getDate() + i);
+      var dateStr = isoDate(cellDate.getFullYear(), cellDate.getMonth(), cellDate.getDate());
+      var cell = document.createElement(&quot;div&quot;);
+      cell.className = &quot;jw-cal-day&quot;;
+      if (cellDate.getMonth() !== view.month) cell.className += &quot; jw-out&quot;;
+      if (isSameDay(cellDate, today)) cell.className += &quot; jw-today&quot;;
+      if (selectedDate === dateStr) { cell.className += &quot; jw-selected&quot;; selectedCell = cell; }
+
+      var num = document.createElement(&quot;div&quot;);
+      num.className = &quot;jw-cal-daynum&quot;;
+      num.textContent = cellDate.getDate();
+      cell.appendChild(num);
+
+      var dayEvents = eventsByDate[dateStr];
+      if (dayEvents &amp;&amp; dayEvents.length) {
+        var dots = document.createElement(&quot;div&quot;);
+        dots.className = &quot;jw-cal-dots&quot;;
+        dayEvents.slice(0, 3).forEach(function (e) {
+          var pill = document.createElement(&quot;div&quot;);
+          pill.className = &quot;jw-cal-pill jw-&quot; + e.category;
+          pill.textContent = e.title;
+          pill.title = e.title;
+          dots.appendChild(pill);
+        });
+        if (dayEvents.length > 3) {
+          var more = document.createElement(&quot;div&quot;);
+          more.className = &quot;jw-cal-empty&quot;;
+          more.style.fontSize = &quot;9.5px&quot;;
+          more.style.padding = &quot;0&quot;;
+          more.textContent = &quot;+&quot; + (dayEvents.length - 3) + &quot; more&quot;;
+          dots.appendChild(more);
+        }
+        cell.appendChild(dots);
+      }
+
+      (function (ds, evs, el) {
+        el.addEventListener(&quot;click&quot;, function () {
+          if (selectedCell) selectedCell.classList.remove(&quot;jw-selected&quot;);
+          selectedDate = ds;
+          selectedCell = el;
+          el.classList.add(&quot;jw-selected&quot;);
+          renderPanel(ds, evs);
+        });
+      })(dateStr, dayEvents, cell);
+
+      gridEl.appendChild(cell);
+    }
+
+    // default panel: selected date if set, otherwise today
+    if (selectedDate) {
+      renderPanel(selectedDate, eventsByDate[selectedDate]);
+    } else {
+      var todayStr = isoDate(today.getFullYear(), today.getMonth(), today.getDate());
+      renderPanel(todayStr, eventsByDate[todayStr]);
+    }
+  }
+
+  document.getElementById(&quot;jw-cal-prev&quot;).addEventListener(&quot;click&quot;, function () {
+    view.month--;
+    if (view.month < 0) { view.month = 11; view.year--; }
+    render();
+  });
+  document.getElementById(&quot;jw-cal-next&quot;).addEventListener(&quot;click&quot;, function () {
+    view.month++;
+    if (view.month > 11) { view.month = 0; view.year++; }
+    render();
+  });
+  document.getElementById(&quot;jw-cal-today&quot;).addEventListener(&quot;click&quot;, function () {
+    view.year = today.getFullYear();
+    view.month = today.getMonth();
+    selectedDate = null;
+    render();
+  });
+
+  render();
+})();
+</script>
+"
+  style="width:100%;max-width:720px;height:640px;border:0;display:block;margin:0 auto;"
+  title="Team Calendar"
+  loading="lazy"
+></iframe>
